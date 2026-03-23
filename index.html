@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX — Cognitive Enhancement Pouches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --mist: #f2f0eb;
+    --stone: #c8c4ba;
+    --ink: #3a3733;
+    --accent: #2d5a4e;
+    --accent-light: #e8f0ee;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: rgba(250, 250, 248, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,10,10,0.06);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; color: var(--white); background: var(--black);
+    padding: 0.6rem 1.5rem; border-radius: 100px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+  }
+  .hero-text { max-width: 540px; }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+  }
+  .hero-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+  }
+  .hero-headline em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink);
+    max-width: 400px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: var(--black); color: var(--white);
+    text-decoration: none; border-radius: 100px;
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid var(--stone);
+    transition: color 0.2s, border-color 0.2s;
+    padding-bottom: 2px;
+  }
+  .btn-secondary:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    height: 560px;
+  }
+  .pouch-ring {
+    position: relative;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: var(--mist);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pouch-center {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--black);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--white);
+    gap: 4px;
+  }
+  .pouch-center-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; letter-spacing: -0.01em;
+  }
+  .pouch-center-sub {
+    font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.5;
+  }
+  .orbit-dot {
+    position: absolute;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid rgba(10,10,10,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); font-weight: 500; text-align: center;
+    line-height: 1.3;
+  }
+  .orbit-dot:nth-child(1) { top: -20px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(2) { top: 50%; right: -28px; transform: translateY(-50%); }
+  .orbit-dot:nth-child(3) { bottom: -20px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(4) { top: 50%; left: -28px; transform: translateY(-50%); }
+  .floating-tag {
+    position: absolute;
+    background: var(--white);
+    border: 1px solid rgba(10,10,10,0.08);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem; letter-spacing: 0.06em;
+    color: var(--ink); font-weight: 400;
+    white-space: nowrap;
+  }
+  .tag-1 { top: 48px; right: 10px; }
+  .tag-2 { bottom: 80px; right: 0; }
+  .tag-3 { bottom: 40px; left: 10px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid rgba(10,10,10,0.07);
+    border-bottom: 1px solid rgba(10,10,10,0.07);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid rgba(10,10,10,0.07);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--black);
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); font-weight: 400;
+  }
+
+  /* SECTION GENERIC */
+  section { padding: 7rem 3rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+  }
+  .section-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15;
+    max-width: 520px;
+    margin-bottom: 1.5rem;
+  }
+  .section-headline em { font-style: italic; color: var(--accent); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--mist); }
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .steps { display: flex; flex-direction: column; gap: 2rem; }
+  .step { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--black); color: var(--white);
+    font-size: 0.72rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-title { font-weight: 500; margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.9rem; color: var(--ink); }
+  .how-chart {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .chart-label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 1.5rem; font-weight: 400;
+  }
+  .chart-bars { display: flex; flex-direction: column; gap: 1rem; }
+  .chart-row { display: flex; align-items: center; gap: 1rem; }
+  .chart-name { font-size: 0.8rem; width: 80px; color: var(--ink); flex-shrink: 0; }
+  .bar-track { flex: 1; height: 8px; background: rgba(10,10,10,0.06); border-radius: 100px; }
+  .bar-fill { height: 100%; border-radius: 100px; background: var(--accent); }
+  .chart-pct { font-size: 0.8rem; font-weight: 500; width: 36px; text-align: right; }
+
+  /* INGREDIENTS */
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .ing-card {
+    padding: 2rem;
+    border: 1px solid rgba(10,10,10,0.08);
+    border-radius: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ing-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .ing-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .ing-icon svg { width: 18px; height: 18px; }
+  .ing-name { font-weight: 500; margin-bottom: 0.4rem; font-size: 1rem; }
+  .ing-dose {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .ing-desc { font-size: 0.88rem; color: var(--ink); line-height: 1.6; }
+
+  /* PRODUCTS */
+  .products { background: var(--black); color: var(--white); }
+  .products .section-eyebrow { color: var(--stone); }
+  .products .section-headline { color: var(--white); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .product-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .product-card:hover { border-color: rgba(255,255,255,0.3); }
+  .product-card.featured {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.04);
+  }
+  .product-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--accent); color: var(--white);
+    padding: 0.3rem 0.75rem; border-radius: 100px; font-weight: 500;
+  }
+  .product-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.3rem;
+    color: var(--white);
+  }
+  .product-tagline { font-size: 0.82rem; color: var(--stone); margin-bottom: 1.75rem; }
+  .product-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; margin-bottom: 1.5rem; color: var(--white);
+  }
+  .product-price span { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--stone); font-weight: 300; }
+  .product-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .product-features li { font-size: 0.85rem; color: rgba(255,255,255,0.7); display: flex; gap: 0.5rem; }
+  .product-features li::before { content: '–'; color: var(--stone); flex-shrink: 0; }
+  .btn-product {
+    margin-top: auto;
+    display: block; text-align: center;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); text-decoration: none; font-weight: 500;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-product:hover { background: var(--white); color: var(--black); }
+  .featured .btn-product { background: var(--white); color: var(--black); border-color: var(--white); }
+  .featured .btn-product:hover { background: var(--accent-light); border-color: var(--accent-light); color: var(--accent); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--mist); }
+  .t-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .t-card {
+    background: var(--white); border-radius: 16px;
+    padding: 2rem; display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .t-stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; }
+  .t-quote { font-size: 0.92rem; color: var(--ink); line-height: 1.65; font-style: italic; }
+  .t-author { display: flex; gap: 0.75rem; align-items: center; margin-top: auto; }
+  .t-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 500; color: var(--accent);
+  }
+  .t-name { font-size: 0.82rem; font-weight: 500; }
+  .t-role { font-size: 0.75rem; color: var(--ink); }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 7rem 3rem;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .cta-section .section-headline {
+    max-width: 620px; text-align: center; margin: 0 auto 2rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+  .cta-sub { color: var(--ink); margin-bottom: 2.5rem; max-width: 400px; text-align: center; }
+  .cta-actions { display: flex; gap: 1rem; align-items: center; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(10,10,10,0.08);
+    padding: 2.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--ink);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: var(--ink); text-decoration: none; }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; text-align: center; }
+    .hero-text { max-width: none; }
+    .hero-sub { max-width: none; margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { height: 320px; }
+    .pouch-ring { width: 240px; height: 240px; }
+    .pouch-center { width: 130px; height: 130px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { padding: 2rem 1.5rem; border-right: none; border-bottom: 1px solid rgba(10,10,10,0.07); }
+    section { padding: 5rem 1.5rem; }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .ingredients-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .t-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.25rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">APEX</a>
+  <ul class="nav-links">
+    <li><a href="#science">Science</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#products" class="nav-cta">Shop Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Clinically Formulated · NSF Certified</p>
+    <h1 class="hero-headline">Clarity.<br><em>Delivered.</em><br>Instantly.</h1>
+    <p class="hero-sub">Precision-dosed oral pouches engineered to sharpen focus, elevate mood, and sustain mental energy — without the crash.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Start Your Stack</a>
+      <a href="#science" class="btn-secondary">See the Science</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="pouch-ring">
+      <div class="orbit-dot" style="top:-24px;left:50%;transform:translateX(-50%)">Focus<br>Peak</div>
+      <div class="orbit-dot" style="top:50%;right:-28px;transform:translateY(-50%)">Fast<br>Absorb</div>
+      <div class="orbit-dot" style="bottom:-24px;left:50%;transform:translateX(-50%)">No<br>Crash</div>
+      <div class="orbit-dot" style="top:50%;left:-28px;transform:translateY(-50%)">Sugar<br>Free</div>
+      <div class="pouch-center">
+        <span class="pouch-center-label">apex</span>
+        <span class="pouch-center-sub">oral pouch</span>
+      </div>
+    </div>
+    <div class="floating-tag tag-1">+ Lion's Mane 500mg</div>
+    <div class="floating-tag tag-2">+ Alpha-GPC 300mg</div>
+    <div class="floating-tag tag-3">+ L-Theanine 200mg</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">4.7×</div>
+    <div class="stat-label">Faster absorption vs capsules</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">92%</div>
+    <div class="stat-label">Reported sharper focus</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30–45<span style="font-size:1rem">min</span></div>
+    <div class="stat-label">Average onset time</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50k+</div>
+    <div class="stat-label">Active users worldwide</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="science">
+  <p class="section-eyebrow">Mechanism</p>
+  <h2 class="section-headline">Why <em>pouches</em> outperform pills</h2>
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Place between lip and gum</div>
+          <div class="step-desc">No swallowing needed. The pouch sits comfortably and releases active compounds directly into the oral mucosa.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Buccal absorption bypasses digestion</div>
+          <div class="step-desc">Compounds enter the bloodstream directly — avoiding gut degradation and first-pass liver metabolism that reduces efficacy in capsules.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Peak levels reach the brain faster</div>
+          <div class="step-desc">Onset in as little as 20–30 minutes. Sustained release over 45–60 minutes keeps you in the zone longer.</div>
+        </div>
+      </div>
+    </div>
+    <div class="how-chart">
+      <p class="chart-label">Relative bioavailability by delivery method</p>
+      <div class="chart-bars">
+        <div class="chart-row">
+          <span class="chart-name">Oral Pouch</span>
+          <div class="bar-track"><div class="bar-fill" style="width:91%"></div></div>
+          <span class="chart-pct">91%</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-name">Sublingual</span>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+          <span class="chart-pct">78%</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-name">Liposomal</span>
+          <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+          <span class="chart-pct">62%</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-name">Capsule</span>
+          <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+          <span class="chart-pct">38%</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-name">Tablet</span>
+          <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+          <span class="chart-pct">28%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section id="ingredients">
+  <p class="section-eyebrow">Formula</p>
+  <h2 class="section-headline">Every ingredient. <em>Every reason.</em></h2>
+  <div class="ingredients-grid">
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M6 9h6M9 6v6"/></svg>
+      </div>
+      <div class="ing-name">Alpha-GPC</div>
+      <div class="ing-dose">300mg per pouch</div>
+      <div class="ing-desc">The most bioavailable choline source. Boosts acetylcholine synthesis for faster recall, sharper working memory, and stronger mind-muscle signaling.</div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><path d="M3 9c3-6 9-6 12 0s-9 6-12 0z"/></svg>
+      </div>
+      <div class="ing-name">Lion's Mane Extract</div>
+      <div class="ing-dose">500mg · 30% Beta-Glucan</div>
+      <div class="ing-desc">Clinically studied mushroom extract that stimulates Nerve Growth Factor (NGF), supporting neuroplasticity and long-term cognitive resilience.</div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><path d="M4 14c1-4 9-4 10 0"/><circle cx="9" cy="6" r="3"/></svg>
+      </div>
+      <div class="ing-name">L-Theanine</div>
+      <div class="ing-dose">200mg per pouch</div>
+      <div class="ing-desc">Works synergistically with caffeine to promote alpha brainwave activity — the calm, focused state associated with peak creative and analytical performance.</div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><path d="M9 3v12M5 7h8M5 11h8"/></svg>
+      </div>
+      <div class="ing-name">Natural Caffeine</div>
+      <div class="ing-dose">80mg · Green Tea Derived</div>
+      <div class="ing-desc">Clean, sustained energy from organic green tea extract. Paired with L-Theanine to eliminate jitteriness and extend your focus window by up to 3 hours.</div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><path d="M9 2a7 7 0 100 14A7 7 0 009 2zm0 0v7l4 2"/></svg>
+      </div>
+      <div class="ing-name">Rhodiola Rosea</div>
+      <div class="ing-dose">200mg · 3% Rosavins</div>
+      <div class="ing-desc">An adaptogen studied for its ability to reduce mental fatigue under stress, improve reaction time, and support a calm, collected headspace during high-pressure situations.</div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="#2d5a4e" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="12" height="7" rx="2"/><path d="M6 7V5a3 3 0 016 0v2"/></svg>
+      </div>
+      <div class="ing-name">Bacopa Monnieri</div>
+      <div class="ing-dose">150mg · 55% Bacosides</div>
+      <div class="ing-desc">One of the most well-researched nootropics for memory consolidation. Supports the encoding of new information and the retrieval of stored memories with consistent use.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <p class="section-eyebrow">Shop</p>
+  <h2 class="section-headline">Choose your formula</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-name">Focus</div>
+      <div class="product-tagline">Sharp, distraction-free clarity</div>
+      <div class="product-price">$38 <span>/ 30 pouches</span></div>
+      <ul class="product-features">
+        <li>Alpha-GPC + L-Theanine stack</li>
+        <li>Smooth caffeine 80mg</li>
+        <li>Mint & spearmint flavor</li>
+        <li>30–45 min onset</li>
+      </ul>
+      <a href="#" class="btn-product">Add to Cart</a>
+    </div>
+    <div class="product-card featured">
+      <div class="product-badge">Best Seller</div>
+      <div class="product-name">Flow</div>
+      <div class="product-tagline">Deep work. All day.</div>
+      <div class="product-price">$52 <span>/ 30 pouches</span></div>
+      <ul class="product-features">
+        <li>Full 6-ingredient formula</li>
+        <li>Lion's Mane + Bacopa</li>
+        <li>Rhodiola for sustained energy</li>
+        <li>4–6 hr performance window</li>
+        <li>Citrus & matcha flavor</li>
+      </ul>
+      <a href="#" class="btn-product">Add to Cart</a>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Calm</div>
+      <div class="product-tagline">Focus without the edge</div>
+      <div class="product-price">$38 <span>/ 30 pouches</span></div>
+      <ul class="product-features">
+        <li>Caffeine-free formula</li>
+        <li>Lion's Mane + L-Theanine</li>
+        <li>Ashwagandha 300mg</li>
+        <li>Perfect for evening use</li>
+      </ul>
+      <a href="#" class="btn-product">Add to Cart</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <p class="section-eyebrow">Reviews</p>
+  <h2 class="section-headline">What people are <em>saying</em></h2>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">I've tried every nootropic stack on the market. APEX Flow is the first thing I've used where I could feel a measurable difference within the first session. Two hours in, I was still in the zone.</p>
+      <div class="t-author">
+        <div class="t-avatar">JC</div>
+        <div>
+          <div class="t-name">James C.</div>
+          <div class="t-role">Software Engineer, verified buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">The buccal delivery is a game-changer. Capsule nootropics always felt inconsistent. With APEX I get the same clean onset every single time. My writing output has doubled.</p>
+      <div class="t-author">
+        <div class="t-avatar">MR</div>
+        <div>
+          <div class="t-name">Maya R.</div>
+          <div class="t-role">Freelance writer, verified buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">I was skeptical of the bioavailability claims. Then I saw my HRV scores and cognitive benchmarks. Legitimate 18% improvement in sustained attention after 3 weeks. I'm a convert.</p>
+      <div class="t-author">
+        <div class="t-avatar">DK</div>
+        <div>
+          <div class="t-name">Dr. D. Kim</div>
+          <div class="t-role">Neuroscientist, verified buyer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-eyebrow">Get Started</p>
+  <h2 class="section-headline">Your sharpest mind is<br><em>one pouch away.</em></h2>
+  <p class="cta-sub">Free shipping on every order. 30-day money-back guarantee. No subscriptions required.</p>
+  <div class="cta-actions">
+    <a href="#products" class="btn-primary">Shop All Formulas</a>
+    <a href="#science" class="btn-secondary">Read the research</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 APEX Cognitive. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Lab Reports</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
